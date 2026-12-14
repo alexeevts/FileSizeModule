@@ -1,0 +1,128 @@
+\doxysection{File\+Size Class Reference}
+\hypertarget{class_file_size}{}\label{class_file_size}\index{FileSize@{FileSize}}
+
+
+Основной класс программного компонента – работа с размером файла.  
+
+
+
+
+{\ttfamily \+\#include $<$File\+Size.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_file_size_af63c2451dcab95c4eb8d7df0a7e4bb3b}{File\+Size}} (const std::\+string \&path)
+\begin{DoxyCompactList}\small\item\em Создаёт объект для работы с файлом по указанному пути. \end{DoxyCompactList}\item 
+uint64\+\_\+t \doxymbox{\hyperlink{class_file_size_acc2f3322d0cef3a32900f61930a3ee1c}{get\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает размер файла в байтах. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{class_file_size_acbcef5e65ed2ddad3aa9fb75586b063a}{get\+Path}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает путь к файлу. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static std::\+string \doxymbox{\hyperlink{class_file_size_a1fce13abcb6470a333b5846b0f730862}{format\+Size}} (uint64\+\_\+t size, int precision=2)
+\begin{DoxyCompactList}\small\item\em Возвращает отформатированный размер файла. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Основной класс программного компонента – работа с размером файла. 
+
+Реализует получение размера файла и его форматирование. Инварианты класса:
+\begin{DoxyItemize}
+\item size\_ \texorpdfstring{$>$}{>}= 0 в любой момент времени;
+\item path\_ непустая строка (проверяется в конструкторе);
+\item при форматировании используются степени 1024.
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Класс не является потокобезопасным. 
+\end{DoxyNote}
+
+
+\label{class_file_size_doc-constructors}
+\Hypertarget{class_file_size_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_file_size_af63c2451dcab95c4eb8d7df0a7e4bb3b}\index{FileSize@{FileSize}!FileSize@{FileSize}}
+\index{FileSize@{FileSize}!FileSize@{FileSize}}
+\doxysubsubsection{\texorpdfstring{FileSize()}{FileSize()}}
+{\footnotesize\ttfamily \label{class_file_size_af63c2451dcab95c4eb8d7df0a7e4bb3b} 
+File\+Size::\+\+File\+Size (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Создаёт объект для работы с файлом по указанному пути. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em path} & Путь к файлу. Не должен быть пустой строкой.\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если path пустая строка. \\
+\hline
+{\em std::\+runtime\+\_\+error} & Если файл не существует. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_file_size_doc-func-members}
+\Hypertarget{class_file_size_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_file_size_a1fce13abcb6470a333b5846b0f730862}\index{FileSize@{FileSize}!formatSize@{formatSize}}
+\index{formatSize@{formatSize}!FileSize@{FileSize}}
+\doxysubsubsection{\texorpdfstring{formatSize()}{formatSize()}}
+{\footnotesize\ttfamily \label{class_file_size_a1fce13abcb6470a333b5846b0f730862} 
+std::\+string File\+Size::\+format\+Size (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{size}{, }\item[{int}]{precision}{ = {\ttfamily 2}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Возвращает отформатированный размер файла. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em size} & Размер в байтах (uint64\+\_\+t, \texorpdfstring{$>$}{>}= 0). \\
+\hline
+\doxymbox{\texttt{in}}  & {\em precision} & Количество знаков после запятой (\texorpdfstring{$>$}{>}= 0).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Строка с размером и единицей измерения (например, "{}1.\+50 KB"{}).
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если precision \texorpdfstring{$<$}{<} 0. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_file_size_acbcef5e65ed2ddad3aa9fb75586b063a}\index{FileSize@{FileSize}!getPath@{getPath}}
+\index{getPath@{getPath}!FileSize@{FileSize}}
+\doxysubsubsection{\texorpdfstring{getPath()}{getPath()}}
+{\footnotesize\ttfamily \label{class_file_size_acbcef5e65ed2ddad3aa9fb75586b063a} 
+std::\+string File\+Size::\+get\+Path (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает путь к файлу. 
+
+\begin{DoxyReturn}{Returns}
+Путь к файлу (std::\+string, непустая). 
+\end{DoxyReturn}
+\Hypertarget{class_file_size_acc2f3322d0cef3a32900f61930a3ee1c}\index{FileSize@{FileSize}!getSize@{getSize}}
+\index{getSize@{getSize}!FileSize@{FileSize}}
+\doxysubsubsection{\texorpdfstring{getSize()}{getSize()}}
+{\footnotesize\ttfamily \label{class_file_size_acc2f3322d0cef3a32900f61930a3ee1c} 
+uint64\+\_\+t File\+Size::\+get\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает размер файла в байтах. 
+
+\begin{DoxyReturn}{Returns}
+Размер файла в байтах (uint64\+\_\+t, \texorpdfstring{$>$}{>}= 0). 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{_file_size_8hpp}{File\+Size.\+hpp}}\end{DoxyCompactItemize}
